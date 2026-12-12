@@ -27,8 +27,8 @@
           ease: "power2.out",
           scrollTrigger: {
             trigger: $el,
-            start: "top 70%",
-            end: "bottom 20%",
+            start: "top 85%",
+            end: "bottom 30%",
             scrub: true,
             toggleActions: "play none none reverse",
           },
@@ -241,9 +241,9 @@
 
       document.querySelectorAll(".effectFade").forEach((el) => {
         let fromVars = { autoAlpha: 0 };
-        let toVars = { autoAlpha: 1, duration: 1, ease: "power3.out" };
+        let toVars = { autoAlpha: 1, duration: 0.75, ease: "power3.out" };
         let wrapper = null;
-        let startPush = "top 95%";
+        let startPush = "top 96%";
         let delay = el.dataset.delay ? parseFloat(el.dataset.delay) : 0;
         toVars.delay = delay;
 
@@ -297,6 +297,11 @@
 
         gsap.to(el, {
           ...toVars,
+          onComplete: () => {
+            if (wrapper) {
+              wrapper.classList.remove("overflow-hidden");
+            }
+          },
           scrollTrigger: {
             trigger: el,
             start: startPush,
@@ -312,21 +317,23 @@
       var innerBars = document.querySelectorAll(".inner-bar");
       var increment = 0;
 
+      runAnimations();
+
       function animateBars() {
         for (var i = 0; i < 2; i++) {
           var randomWidth = Math.floor(Math.random() * 101);
           gsap.to(innerBars[i + increment], {
             width: randomWidth + "%",
-            duration: 0.3,
+            duration: 0.1,
             ease: "none",
           });
         }
 
-        gsap.delayedCall(0.3, function () {
+        gsap.delayedCall(0.1, function () {
           for (var i = 0; i < 2; i++) {
             gsap.to(innerBars[i + increment], {
               width: "100%",
-              duration: 0.3,
+              duration: 0.1,
               ease: "none",
             });
           }
@@ -339,26 +346,24 @@
             var preloaderTL = gsap.timeline({
               onComplete: () => {
                 $(".preloader").remove();
-                runAnimations();
+                if (typeof ScrollTrigger !== "undefined") {
+                  ScrollTrigger.refresh();
+                }
               },
             });
 
             preloaderTL.to(".preloader", {
               "--preloader-clip": "100%",
-              duration: 0.3,
+              duration: 0.25,
               ease: "none",
             });
           }
         });
       }
 
-      // $(window).on("load", function () {
-      //   animateBars();
-      // });
-      // ADD THIS: Trigger preloader instantly without waiting for network assets
       setTimeout(function () {
         animateBars();
-      }, 150);
+      }, 60);
     } else {
       runAnimations();
     }

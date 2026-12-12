@@ -225,7 +225,7 @@ window.onload = function () {
         };
     }
 
-    if (document.querySelector(".section-selected-work")) {
+    if (document.querySelector(".section-selected-work .slick-for") && $.fn.slick) {
         const $for = $(".slick-for").slick({
             slidesToShow: 1,
             slidesToScroll: 1,

@@ -22,35 +22,23 @@
     <meta property="og:image" content="https://apixel1.netlify.app/assets/images/logo/Final-Logo-01-META.png" />
 
     <!-- font -->
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" />
     <link rel="stylesheet" href="assets/icon/icomoon/style.css" />
     <!-- css -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="assets/css/animate.css" />
-    <link rel="stylesheet" href="assets/css/odometer.min.css" />
-    <link rel="stylesheet" href="assets/css/slick.css" />
-    <link rel="stylesheet" href="assets/css/slick.theme.css" />
     <link rel="stylesheet" type="text/css" href="assets/css/styles.css" />
 
     <!-- Favicon and Touch Icons  -->
     <link rel="shortcut icon" href="assets/images/logo/Fevicon.png" />
     <link rel="apple-touch-icon-precomposed" href="assets/images/logo/Fevicon.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-
-    <!-- Primary Meta Tags -->
-    <title>Apixel Creative Studio | VFX & Video Production</title>
-    <meta name="title" content="Apixel Creative Studio | VFX & Video Production" />
-    <meta name="description"
-        content="A premium creative studio specializing in high-end VFX, CGI, live-action video production, and post-production delivery." />
-
-    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://apixel1.netlify.app/" />
-    <meta property="og:title" content="Apixel Creative Studio | VFX & Video Production" />
-    <meta property="og:description"
-        content="A premium creative studio specializing in high-end VFX, CGI, live-action video production, and post-production delivery." />
-    <meta property="og:image" content="https://apixel1.netlify.app/assets/images/logo/Final Logo-02.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    </noscript>
 </head>
 
 <body class="counter-scroll">
@@ -68,7 +56,8 @@
     <!-- Preloader -->
     <div class="preloader overflow-hidden">
         <div class="site-name">
-            <img src="/assets/images/logo/Apixel_Logo-White-01.png" alt="APIXEL Logo"
+            <img src="assets/images/logo/Apixel_Logo-White-01.webp" alt="APIXEL Logo" width="400" height="400"
+                decoding="async"
                 style=" width: 400px; height: auto; max-width: 100%; display: block; margin: 0 auto;" />
         </div>
 
@@ -109,7 +98,8 @@
                     <div class="row">
                         <div class="col-6 col-md-1">
                             <a href="index.html" class="logo-site">
-                                <img src="assets/images/logo/Final Logo-02.png" alt="Logo" class="logo-img" />
+                                <img src="assets/images/logo/Final Logo-02.webp" alt="Logo" width="80" height="80"
+                                    decoding="async" class="logo-img" />
                             </a>
                         </div>
                         <div class="col-7 d-none d-md-block">
@@ -186,7 +176,8 @@
                                 <!-- Heading Image / Logo -->
                                 <div class="davies-large">
                                     <div class="effectFade fadeRotateX">
-                                        <img src="assets/images/logo/Apixel_Logo-White-01.png" alt="Apixel Film"
+                                        <img src="assets/images/logo/Apixel_Logo-White-01.webp" alt="Apixel Film"
+                                            width="550" height="550" fetchpriority="high" decoding="async"
                                             class="hero-title-image" />
                                     </div>
                                 </div>
@@ -217,7 +208,7 @@
         <!-- Select Work -->
         <div class="section-selected-work flat-spacing pb-0" id="workScroll">
             <div class="bg-img effectFade fadeUp">
-                <img loading="lazy" width="1440" height="720" src="assets/images/item/mountain.png" alt="Image" />
+                <img loading="lazy" decoding="async" width="1440" height="720" src="assets/images/item/mountain.webp" alt="Image" />
             </div>
 
             <div class="content-wrap-1 wrap-list-btn">
@@ -230,11 +221,7 @@
                                 </p>
                                 <div class="position-relative effectFade fadeUp no-div">
                                     <!-- Single Dynamic Title -->
-                                    <div style="
-                        min-height: 120px;
-                        display: flex;
-                        align-items: center;
-                      ">
+                                    <div class="work-title-wrap">
                                         <p class="text-slide text-display-2 fw-semibold m-0" id="dynamic-title"
                                             style="opacity: 1; transition: opacity 0.2s ease">
                                             Toxic
@@ -256,7 +243,8 @@
                       border-radius: 8px;
                       margin: 0 auto;
                     ">
-                                    <img id="dynamic-image" src="assets/images/section/001 Toixc.jpg" alt="Toxic" style="
+                                    <img id="dynamic-image" src="assets/images/section/001 Toixc.webp" alt="Toxic"
+                                        width="900" height="1125" decoding="async" draggable="false" style="
                         height: 100%;
                         width: 100%;
                         object-fit: cover;
@@ -461,10 +449,10 @@
             <!-- Single Dynamic Background Image -->
             <div class="bg-image-list">
                 <div class="bg-image dynamic-fade" id="dyn-srv-bg-container" style="opacity: 1; z-index: 1;">
-                    <img id="dyn-srv-bg" loading="lazy" src="assets/images/section/Services_bg_001.jpg"
+                    <img id="dyn-srv-bg" loading="lazy" decoding="async" src="assets/images/section/Services_bg_001.webp"
                         alt="Background" />
                     <div class="img-item">
-                        <img loading="lazy" src="assets/images/item/overlay.png" alt="" />
+                        <img loading="lazy" decoding="async" src="assets/images/item/overlay.png" alt="" />
                     </div>
                 </div>
             </div>
@@ -483,8 +471,8 @@
                     <div class="wg-service-2">
                         <div class="main-image dynamic-fade" id="dyn-srv-main-container">
                             <div class="image">
-                                <img id="dyn-srv-main-img" loading="lazy" width="424" height="530"
-                                    src="assets/images/section/VFX  CGI.jpeg" alt="Service Image" />
+                                <img id="dyn-srv-main-img" loading="lazy" decoding="async" width="424" height="530"
+                                    src="assets/images/section/VFX  CGI.webp" alt="Service Image" />
 
                             </div>
                             <!-- Navigation Buttons -->
@@ -522,8 +510,7 @@
                                 <a href="#contactScroll" class="tf-btn m-0"> START A PROJECT </a>
 
                                 <!-- Mobile Navigation (Hidden on Desktop, Visible on Mobile) -->
-                                <div class="group-btn-slider d-flex d-md-none gap-4 m-0"
-                                    style="padding-top: 10px; padding-left: 30px;">
+                                <div class="group-btn-slider srv-mob-nav d-flex d-md-none gap-4 m-0">
                                     <div class="btn-nav-swiper cs-pointer text-caption fw-medium link"
                                         id="btn-srv-prev-mob" style="margin: 0;">
                                         <i class="icon icon-arrow-long-left"></i> PREV
@@ -538,8 +525,8 @@
 
                         <div class="image-simu"></div>
                         <div class="image-2 dynamic-fade" id="dyn-srv-thumb-container">
-                            <img id="dyn-srv-thumb" loading="lazy" width="212" height="265"
-                                src="assets/images/section/Animation  Motion Design.jpeg" alt="Next Service" />
+                            <img id="dyn-srv-thumb" loading="lazy" decoding="async" width="212" height="265"
+                                src="assets/images/section/Animation  Motion Design.webp" alt="Next Service" />
                         </div>
                     </div>
                 </div>
@@ -562,14 +549,14 @@
                             <div class="swiper-slide effectFade fadeUp no-div">
                                 <div class="wg-process">
                                     <div class="bg-img">
-                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg"
+                                        <img loading="lazy" decoding="async" width="509" height="509" src="assets/images/item/bg-1.webp"
                                             alt="Pre-Production Background" />
                                     </div>
                                     <div class="content position-relative z-5">
                                         <div class="img-icon">
                                             <!-- You can update this image to a storyboard/script icon -->
-                                            <img loading="lazy" width="120" height="120"
-                                                src="assets/images/item/process-1.png" alt="Concept Icon" />
+                                            <img loading="lazy" decoding="async" width="120" height="120"
+                                                src="assets/images/item/process-1.webp" alt="Concept Icon" />
                                         </div>
 
                                         <div>
@@ -602,14 +589,14 @@
                             <div class="swiper-slide effectFade fadeUp no-div">
                                 <div class="wg-process">
                                     <div class="bg-img">
-                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg"
+                                        <img loading="lazy" decoding="async" width="509" height="509" src="assets/images/item/bg-1.webp"
                                             alt="Production Background" />
                                     </div>
                                     <div class="content position-relative z-5">
                                         <div class="img-icon">
                                             <!-- You can update this image to a camera/3D icon -->
-                                            <img loading="lazy" width="120" height="120"
-                                                src="assets/images/item/process-2.png" alt="Production Icon" />
+                                            <img loading="lazy" decoding="async" width="120" height="120"
+                                                src="assets/images/item/process-2.webp" alt="Production Icon" />
                                         </div>
 
                                         <div>
@@ -640,14 +627,14 @@
                             <div class="swiper-slide effectFade fadeUp no-div">
                                 <div class="wg-process">
                                     <div class="bg-img">
-                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg"
+                                        <img loading="lazy" decoding="async" width="509" height="509" src="assets/images/item/bg-1.webp"
                                             alt="Post-Production Background" />
                                     </div>
                                     <div class="content position-relative z-5">
                                         <div class="img-icon">
                                             <!-- You can update this image to a VFX/Editing icon -->
-                                            <img loading="lazy" width="120" height="120"
-                                                src="assets/images/item/process-3.png" alt="Post-Production Icon" />
+                                            <img loading="lazy" decoding="async" width="120" height="120"
+                                                src="assets/images/item/process-3.webp" alt="Post-Production Icon" />
                                         </div>
 
                                         <div>
@@ -685,7 +672,7 @@
         <!-- About Me -->
         <section class="section-about-me flat-spacing" id="aboutScroll">
             <div class="s-img-bg">
-                <img loading="lazy" width="1440" height="906" src="assets/images/section/bg-about.jpg"
+                <img loading="lazy" decoding="async" width="1440" height="906" src="assets/images/section/bg-about.webp"
                     alt="Background" />
             </div>
             <div class="container position-relative z-5">
@@ -916,91 +903,91 @@
                     <!-- Wrap EACH logo in a div -->
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/001_Netflix.png" alt="Netflix"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/001_Netflix.webp" alt="Netflix"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/002_T-series-logo.png" alt="T-Series"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/002_T-series-logo.webp" alt="T-Series"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/003_DNEG-channels4_profile.jpg" alt="T-Series"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/003_DNEG-channels4_profile.webp" alt="DNEG"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/004_r2-vfx.png" alt="R2 VFX"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/004_r2-vfx.webp" alt="R2 VFX"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/005_Cipla-logo.png" alt="Cipla"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/005_Cipla-logo.webp" alt="Cipla"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/006_Amaron.jpg" alt="Amaron"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/006_Amaron.webp" alt="Amaron"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/007_YesBank.png" alt="Yes Bank"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/007_YesBank.webp" alt="Yes Bank"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/008_Mini-TVs.jpeg" alt="Mini TVs"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/008_Mini-TVs.webp" alt="Mini TVs"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/009_Real Touch Studio.png" alt="Real Touch Studio"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/009_Real Touch Studio.webp" alt="Real Touch Studio"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/010_Mahindra-Residence_white.png" alt="Mahindra Residence"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/010_Mahindra-Residence_white.webp" alt="Mahindra Residence"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/011_RUTUMBHARA-LOGO.png" alt="Rutumbhara"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/011_RUTUMBHARA-LOGO.webp" alt="Rutumbhara"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/012_Vibrant_Gujarat_2024_Logo.png" alt="Vibrant Gujarat 2024"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/012_Vibrant_Gujarat_2024_Logo.webp" alt="Vibrant Gujarat 2024"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/013_Ministry_of_Civil_Aviation_India.png"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/013_Ministry_of_Civil_Aviation_India.webp"
                                 alt="Ministry of Civil Aviation India"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
@@ -1008,7 +995,7 @@
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/014_MNRE_India.png"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/014_MNRE_India.webp"
                                 alt="Ministry of New and Renewable Energy India"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
@@ -1016,84 +1003,84 @@
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/015_Ireda-Logo.png" alt="IREDA"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/015_Ireda-Logo.webp" alt="IREDA"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/016_DFI-LOGO.png" alt="DFI"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/016_DFI-LOGO.webp" alt="DFI"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/017_Global-Rutumbhara.png" alt="Global Rutumbhara"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/017_Global-Rutumbhara.webp" alt="Global Rutumbhara"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/018_Kalakar.png" alt="Kalakar"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/018_Kalakar.webp" alt="Kalakar"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/019_experiencious.jpeg" alt="Experiencious"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/019_experiencious.webp" alt="Experiencious"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/020_Cloud9-Logo.png" alt="Cloud 9"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/020_Cloud9-Logo.webp" alt="Cloud 9"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/021_MANSI-ARTS-LOGO.png" alt="Mansi Arts"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/021_MANSI-ARTS-LOGO.webp" alt="Mansi Arts"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/022_JR-FINAL LOGO-wht.png" alt="JR"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/022_JR-FINAL LOGO-wht.webp" alt="JR"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/023_AJ_FINAL-LOGO_wht.png" alt="AJ"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/023_AJ_FINAL-LOGO_wht.webp" alt="AJ"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/024_Conmat.png" alt="Conmat"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/024_Conmat.webp" alt="Conmat"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/025_Techbeats.png" alt="Brand Logo"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/025_Techbeats.webp" alt="Techbeats"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
 
                     <div>
                         <a href="#" class="app_icon" style="margin: 0 50px; display: block">
-                            <img src="assets/images/brand/026_Prime.png" alt="Brand Logo"
+                            <img loading="lazy" decoding="async" src="assets/images/brand/026_Prime.webp" alt="Prime"
                                 style="max-height: 70px; width: auto; object-fit: contain" />
                         </a>
                     </div>
@@ -1815,17 +1802,17 @@
         <!-- CTA -->
         <section class="section-cta flat-spacing" id="contactScroll">
             <div class="bg-img">
-                <img loading="lazy" width="1440" height="1081" src="assets/images/item/bg-3.png" alt="Image" />
+                <img loading="lazy" decoding="async" width="1440" height="1081" src="assets/images/item/bg-3.webp" alt="Image" />
             </div>
             <div class="s-header d-block">
                 <div class="container">
-                    <div class="row">
-                        <div class="col-2 offset-lg-2 col-lg-2">
+                    <div class="row align-items-center">
+                        <div class="col-4 col-sm-3 offset-lg-2 col-lg-2">
                             <div class="col-left">
                                 <a href="index.html" class="logo-custom">
                                     <div class="logo-site-sv">
-                                        <img src="assets/images/logo/Final Logo-02.png" alt="Logo" class="logo-img"
-                                            style="width: 150px; height: 170px; object-fit: contain" />
+                                        <img src="assets/images/logo/Final Logo-02.webp" alt="Logo"
+                                            loading="lazy" decoding="async" class="logo-img" />
                                     </div>
 
                                     <span class="line-vertical left"></span>
@@ -1835,8 +1822,8 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="col-10 col-lg-6">
-                            <h2 class="text-display-2 letter-space--3 text-end effectFade fadeUp">
+                        <div class="col-8 col-sm-9 col-lg-6">
+                            <h2 class="text-display-2 letter-space--3 text-end effectFade fadeUp no-div">
                                 Let’s start <br />
                                 creating together
                             </h2>
@@ -2006,8 +1993,8 @@
             <div class="footer-bottom">
                 <div class="container">
                     <div class="img-agency">
-                        <img class="effectFade fadeZoom" loading="lazy"
-                            src="assets/images/logo/Apixel_Logo-White-01.png" alt="Apixel Logo" />
+                        <img class="effectFade fadeZoom" loading="lazy" decoding="async"
+                            src="assets/images/logo/Apixel_Logo-White-01.webp" alt="Apixel Logo" />
                     </div>
                     <div class="bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <p class="text-nocopy text-caption fw-medium letter-space--1 mb-0">
@@ -2169,24 +2156,19 @@
     <!-- /Mobile Menu -->
 
     <!-- Javascript -->
-    <script src="assets/js/jquery.min.js"></script>
-
-    <script src="assets/js/bootstrap.min.js"></script>
-
-    <script src="assets/js/jquery.nice-select.min.js"></script>
-    <script src="assets/js/swiper-bundle.min.js"></script>
-    <script src="assets/js/slick.min.js"></script>
-    <script src="assets/js/odometer.min.js"></script>
-    <script src="assets/js/carousel.js"></script>
-    <script src="assets/js/infinityslide.js"></script>
-    <script src="assets/js/ScrollSmooth.js"></script>
-    <script src="assets/js/gsap.min.js"></script>
-    <script src="assets/js/SplitText.min.js"></script>
-    <script src="assets/js/ScrollTrigger.min.js"></script>
-    <script src="assets/js/ScrollToPlugin.min.js"></script>
-    <script src="assets/js/gsapAnimation.js"></script>
-
-    <script src="assets/js/main.js"></script>
+    <script defer src="assets/js/jquery.min.js"></script>
+    <script defer src="assets/js/bootstrap.min.js"></script>
+    <script defer src="assets/js/jquery.nice-select.min.js"></script>
+    <script defer src="assets/js/swiper-bundle.min.js"></script>
+    <script defer src="assets/js/carousel.js"></script>
+    <script defer src="assets/js/infinityslide.js"></script>
+    <script defer src="assets/js/ScrollSmooth.js"></script>
+    <script defer src="assets/js/gsap.min.js"></script>
+    <script defer src="assets/js/SplitText.min.js"></script>
+    <script defer src="assets/js/ScrollTrigger.min.js"></script>
+    <script defer src="assets/js/ScrollToPlugin.min.js"></script>
+    <script defer src="assets/js/gsapAnimation.js"></script>
+    <script defer src="assets/js/main.js"></script>
 </body>
 
 </html>

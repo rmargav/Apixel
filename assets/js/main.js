@@ -21,16 +21,19 @@
     var $goTop = $("#goTop");
     var $borderProgress = $(".border-progress");
     var $footer = $(".tf-footer");
+    var ticking = false;
 
-    $(window).on("scroll", function () {
-      var scrollTop = $(window).scrollTop();
-      var docHeight = $(document).height() - $(window).height();
-      var scrollPercent = (scrollTop / docHeight) * 100;
+    function updateGoTop() {
+      ticking = false;
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var winHeight = window.innerHeight;
+      var docHeight = document.documentElement.scrollHeight - winHeight;
+      var scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       var progressAngle = (scrollPercent / 100) * 360;
 
       $borderProgress.css("--progress-angle", progressAngle + "deg");
 
-      var windowBottom = scrollTop + $(window).height();
+      var windowBottom = scrollTop + winHeight;
       var hasFooter = $footer.length > 0;
       var footerOffset = hasFooter ? $footer.offset().top : Infinity;
 
@@ -39,7 +42,18 @@
       } else {
         $goTop.removeClass("show");
       }
-    });
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateGoTop);
+        }
+      },
+      { passive: true },
+    );
 
     $goTop.on("click", function () {
       $("html, body").animate({ scrollTop: 0 }, 100);
@@ -177,7 +191,7 @@
       var viewportBottom = viewportTop + $(window).height();
       return bottom > viewportTop && top < viewportBottom;
     }
-    if ($(".counter-scroll").length > 0) {
+    if ($(".counter-scroll").length > 0 && $(".wg-counter").length > 0) {
       $(window).on("scroll", function () {
         $(".wg-counter").each(function () {
           var $counter = $(this);
@@ -228,12 +242,12 @@
   var openMbMenu = () => {
     $(".open-mb-menu").on("click", function () {
       $(".offcanvas-menu").addClass("show");
-      $("body").toggleClass("overflow-hidden");
+      $("body").addClass("overflow-hidden");
     });
 
     $(".close-mb-menu").on("click", function () {
       $(".offcanvas-menu").removeClass("show");
-      $("body").toggleClass("overflow-hidden");
+      $("body").removeClass("overflow-hidden");
     });
   };
 
@@ -250,147 +264,188 @@
     });
   };
 
-  /* Selected Work - Custom High-Performance Swapper (Mobile Crash Fix)
+  /* Selected Work - Custom High-Performance Swapper with Mobile Swipe
     -------------------------------------------------------------------------*/
   var selectedWorkSlider = function () {
-    // Array holding all 17 projects
+    // Array holding all 17 projects (optimized WebP assets)
     var projects = [
       {
         title: "Toxic",
         year: "2026",
-        src: "assets/images/section/001 Toixc.jpg",
+        src: "assets/images/section/001 Toixc.webp",
       },
       {
         title: "Dhurandhar The Revange",
         year: "2026",
-        src: "assets/images/section/002vDR2.jpg",
+        src: "assets/images/section/002vDR2.webp",
       },
       {
         title: "Dhurandhar",
         year: "2025",
-        src: "assets/images/section/003 DR.jpg",
+        src: "assets/images/section/003 DR.webp",
       },
       {
         title: "Kartavya",
         year: "2026",
-        src: "assets/images/section/004 KTY.jpg",
+        src: "assets/images/section/004 KTY.webp",
       },
       {
         title: "Pushpa 2",
         year: "2024",
-        src: "assets/images/section/005 001 PUSHPA.jpg",
+        src: "assets/images/section/005 001 PUSHPA.webp",
       },
       {
         title: "Animal",
         year: "2023",
-        src: "assets/images/section/005 ANImal.jpg",
+        src: "assets/images/section/005 ANImal.webp",
       },
       {
         title: "Bhola Shankar",
         year: "2023",
-        src: "assets/images/section/006 Bhola shankar.jpg",
+        src: "assets/images/section/006 Bhola shankar.webp",
       },
       {
         title: "AdiPurush",
         year: "2023",
-        src: "assets/images/section/007 ADIpurush.jpg",
+        src: "assets/images/section/007 ADIpurush.webp",
       },
       {
         title: "Shiddat",
         year: "2021",
-        src: "assets/images/section/008 001 SD.jpg",
+        src: "assets/images/section/008 001 SD.webp",
       },
       {
         title: "Abeer Gulaal",
         year: "2025",
-        src: "assets/images/section/008 002 AG.jpg",
+        src: "assets/images/section/008 002 AG.webp",
       },
       {
         title: "An Action Hero",
         year: "2022",
-        src: "assets/images/section/008 Action hero.jpg",
+        src: "assets/images/section/008 Action hero.webp",
       },
       {
         title: "Heropanti 2",
         year: "2022",
-        src: "assets/images/section/009 001 HP2.jpg",
+        src: "assets/images/section/009 001 HP2.webp",
       },
       {
         title: "Bajao",
         year: "2023",
-        src: "assets/images/section/009 Bajao.jpg",
+        src: "assets/images/section/009 Bajao.webp",
       },
       {
         title: "Neeyat",
         year: "2023",
-        src: "assets/images/section/010 Neeyat.jpg",
+        src: "assets/images/section/010 Neeyat.webp",
       },
       {
         title: "Operation Mayfair",
         year: "2023",
-        src: "assets/images/section/011 Opration may fair.jpg",
+        src: "assets/images/section/011 Opration may fair.webp",
       },
       {
         title: "Sergeant",
         year: "2023",
-        src: "assets/images/section/012 Sergeant.jpg",
+        src: "assets/images/section/012 Sergeant.webp",
       },
       {
         title: "Hustlers",
         year: "2024",
-        src: "assets/images/section/013 Hustler.jpg",
+        src: "assets/images/section/013 Hustler.webp",
       },
     ];
 
     var currentIndex = 0;
+    var $section = $("#workScroll");
     var $title = $("#dynamic-title");
     var $image = $("#dynamic-image");
     var $year = $("#dynamic-project-year");
     var $tags = $("#dynamic-tags li");
     var autoPlayTimer;
+    var fadeTimer = null;
+    var transitionToken = 0;
     var preloadedImages = {}; // Cache to hold preloaded images
 
-    // Preload function to prevent delay on click
     function preloadImage(index) {
       if (!preloadedImages[index]) {
         var img = new Image();
-        img.src = projects[index].src;
+        img.decoding = "async";
+        img.src = encodeURI(projects[index].src);
+        if (typeof img.decode === "function") {
+          img.decode().catch(function () {});
+        }
         preloadedImages[index] = img;
       }
+      return preloadedImages[index];
     }
 
     function updateDOM(index) {
       var project = projects[index];
+      var token = ++transitionToken;
+      var targetSrc = encodeURI(project.src);
+      var cached = preloadImage(index);
+
+      if (fadeTimer) {
+        clearTimeout(fadeTimer);
+        fadeTimer = null;
+      }
 
       // Brief opacity fade for a smooth switch without animation lag
       $title.css("opacity", 0);
       $image.css("opacity", 0);
 
-      setTimeout(function () {
-        // Update Text
-        $title.text(project.title);
-        $image.attr("src", project.src);
-        $image.attr("alt", project.title);
+      fadeTimer = setTimeout(function () {
+        if (token !== transitionToken) return;
 
-        // Format Year
+        // Update Text & Metadata
+        $title.text(project.title);
         var firstHalf = project.year.substring(0, 2);
         var secondHalf = project.year.substring(2, 4);
         $year.html(
           firstHalf + '<span class="text-primary">' + secondHalf + "</span>",
         );
 
-        // Update Tag
         $tags.removeClass("active");
         $tags.eq(index).addClass("active");
-
-        // Fade back in
         $title.css("opacity", 1);
-        $image.css("opacity", 1);
-      }, 150);
 
-      // Preload the next image so it is ready instantly
+        var imgEl = $image[0];
+        var revealImage = function () {
+          if (token !== transitionToken) return;
+          $image.css("opacity", 1);
+        };
+
+        // Swap src and reveal only once the target image is ready
+        $image.attr("alt", project.title);
+        if (cached && cached.complete && cached.naturalWidth > 0) {
+          imgEl.src = targetSrc;
+          revealImage();
+        } else {
+          imgEl.onload = function () {
+            imgEl.onload = null;
+            imgEl.onerror = null;
+            revealImage();
+          };
+          imgEl.onerror = function () {
+            imgEl.onload = null;
+            imgEl.onerror = null;
+            revealImage();
+          };
+          imgEl.src = targetSrc;
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            imgEl.onload = null;
+            imgEl.onerror = null;
+            revealImage();
+          }
+        }
+      }, 140);
+
+      // Preload adjacent projects so both next and prev switch instantly
       var nextIndex = (index + 1) % projects.length;
+      var prevIndex = (index - 1 + projects.length) % projects.length;
       preloadImage(nextIndex);
+      preloadImage(prevIndex);
     }
 
     function nextSlide() {
@@ -405,27 +460,73 @@
 
     function startAutoPlay() {
       clearInterval(autoPlayTimer);
-      autoPlayTimer = setInterval(nextSlide, 6000); // 6 seconds
+      autoPlayTimer = setInterval(function () {
+        if (document.hidden || !$section.length) return;
+        var rect = $section[0].getBoundingClientRect();
+        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+          nextSlide();
+        }
+      }, 6000);
     }
 
     // Button Clicks
     $("#btn-next-work")
       .off("click")
-      .on("click", function () {
+      .on("click", function (e) {
+        e.preventDefault();
         nextSlide();
-        startAutoPlay(); // Reset timer on manual click
+        startAutoPlay();
       });
 
     $("#btn-prev-work")
       .off("click")
-      .on("click", function () {
+      .on("click", function (e) {
+        e.preventDefault();
         prevSlide();
         startAutoPlay();
       });
 
+    // Mobile Touch Swipe Support (swipe left = next, swipe right = prev)
+    var swipeTarget = document.querySelector("#workScroll .content-wrap-1");
+    if (swipeTarget && !swipeTarget.dataset.swipeBound) {
+      swipeTarget.dataset.swipeBound = "1";
+      var touchStartX = 0;
+      var touchStartY = 0;
+
+      swipeTarget.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true },
+      );
+
+      swipeTarget.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+            startAutoPlay();
+          }
+        },
+        { passive: true },
+      );
+    }
+
     // Init
     if ($title.length && $image.length) {
-      preloadImage(1); // Preload image 2 immediately
+      preloadImage(0);
+      preloadImage(1);
+      preloadImage(projects.length - 1);
       startAutoPlay();
     }
   };
@@ -440,9 +541,9 @@
         // 01
         title: "VFX & CGI",
         desc: "Seamless compositing, green screen removal, and clean-ups to 3D modelling, animation, CGI evironments, and realistic product visuals.",
-        bg: "assets/images/section/Services_bg_001.jpg",
-        main: "assets/images/section/VFX  CGI.jpeg",
-        next: "assets/images/section/Animation  Motion Design.jpeg",
+        bg: "assets/images/section/Services_bg_001.webp",
+        main: "assets/images/section/VFX  CGI.webp",
+        next: "assets/images/section/Animation  Motion Design.webp",
         features: [
           "VFX",
           "Compositing",
@@ -455,9 +556,9 @@
         // 02
         title: "Animation & Motion Design",
         desc: "Turning ideas, messages, and visuals into movement that holds attention. From 2D and 3D animation to motion graphics, title sequences, and animated explainers.",
-        bg: "assets/images/section/Services_bg_002.jpg",
-        main: "assets/images/section/Animation  Motion Design.jpeg",
-        next: "assets/images/section/Film  Video Production.jpeg",
+        bg: "assets/images/section/Services_bg_002.webp",
+        main: "assets/images/section/Animation  Motion Design.webp",
+        next: "assets/images/section/Film  Video Production.webp",
         features: [
           "2D / 3D Animation",
           "Motion Graphics",
@@ -470,9 +571,9 @@
         // 03
         title: "Film & Video Production",
         desc: "From the first idea to the final shot, we help bring your vision to life on screen.",
-        bg: "assets/images/section/Services_bg_003.jpg",
-        main: "assets/images/section/Film  Video Production.jpeg",
-        next: "assets/images/section/Post-Production.jpeg",
+        bg: "assets/images/section/Services_bg_003.webp",
+        main: "assets/images/section/Film  Video Production.webp",
+        next: "assets/images/section/Post-Production.webp",
         features: [
           "Film Production",
           "Ad Films",
@@ -485,18 +586,18 @@
         // 04
         title: "Post-Production",
         desc: "We bring footage together through editing, colour grading, sound design, visual effects, and finishing to create a seamless final film.",
-        bg: "assets/images/section/Services_bg_001.jpg",
-        main: "assets/images/section/Post-Production.jpeg",
-        next: "assets/images/section/AI Creative Studio.jpeg",
+        bg: "assets/images/section/Services_bg_001.webp",
+        main: "assets/images/section/Post-Production.webp",
+        next: "assets/images/section/AI Creative Studio.webp",
         features: ["Editing", "Colour", "VFX", "Finishing", "Mastering & QC"],
       },
       {
         // 05
         title: "AI Creative Studio",
         desc: "With the use of AI as a creative tool, we help brands and filmmakers explore new possibilities, speed up ideation, and create distinctive content while keeping the original vision at the centre.",
-        bg: "assets/images/section/Services_bg_002.jpg",
-        main: "assets/images/section/AI Creative Studio.jpeg",
-        next: "assets/images/section/DCP  Mastering.jpeg",
+        bg: "assets/images/section/Services_bg_002.webp",
+        main: "assets/images/section/AI Creative Studio.webp",
+        next: "assets/images/section/DCP  Mastering.webp",
         features: [
           "AI Filmmaking",
           "AI Animation",
@@ -509,27 +610,27 @@
         // 06
         title: "DCP & Mastering",
         desc: "We provide Digital Cinema Package (DCP) creation, mastering, format conversion, and delivery preparation to help ensure your content meets the technical requirements of its intended platform.",
-        bg: "assets/images/section/Services_bg_003.jpg",
-        main: "assets/images/section/DCP  Mastering.jpeg",
-        next: "assets/images/section/Virtual Production.jpeg",
+        bg: "assets/images/section/Services_bg_003.webp",
+        main: "assets/images/section/DCP  Mastering.webp",
+        next: "assets/images/section/Virtual Production.webp",
         features: ["DCP", "2K / 4K Masters", "OTT Delivery", "Broadcast", "QC"],
       },
       {
         // 07
         title: "Virtual Production",
         desc: "Whether you need a location that doesn’t exist or greater creative control over a shoot, we help bring the environment to you while making the most of your production time and resources.",
-        bg: "assets/images/section/Services_bg_001.jpg",
-        main: "assets/images/section/Virtual Production.jpeg",
-        next: "assets/images/section/Design  Branding.jpeg",
+        bg: "assets/images/section/Services_bg_001.webp",
+        main: "assets/images/section/Virtual Production.webp",
+        next: "assets/images/section/Design  Branding.webp",
         features: ["Virtual Sets", "Green Screen", "XR", "Real-Time CGI"],
       },
       {
         // 08
         title: "Design & Branding",
         desc: "We create brand identities, logos, campaign visuals, key art, and digital designs that reflect your personality and communicate what sets you apart.",
-        bg: "assets/images/section/Services_bg_003.jpg",
-        main: "assets/images/section/Design  Branding.jpeg",
-        next: "assets/images/section/VFX  CGI.jpeg", // Loops back to the first one
+        bg: "assets/images/section/Services_bg_003.webp",
+        main: "assets/images/section/Design  Branding.webp",
+        next: "assets/images/section/VFX  CGI.webp", // Loops back to the first one
         features: [
           "Graphic Design",
           "Posters",
@@ -542,6 +643,9 @@
 
     var currentIndex = 0;
     var timer;
+    var srvFadeTimer = null;
+    var srvToken = 0;
+    var $section = $("#serviceScroll");
     var $bgContainer = $("#dyn-srv-bg-container");
     var $bgImg = $("#dyn-srv-bg");
     var $mainContainer = $("#dyn-srv-main-container");
@@ -554,12 +658,21 @@
     var $features = $("#dyn-srv-features");
 
     function preload(index) {
-      var nextImg = new Image();
-      nextImg.src = servicesData[index].main;
+      var item = servicesData[index];
+      [item.main, item.next, item.bg].forEach(function (src) {
+        var img = new Image();
+        img.decoding = "async";
+        img.src = encodeURI(src);
+      });
     }
 
     function updateServiceDOM(index) {
       var data = servicesData[index];
+      var token = ++srvToken;
+      if (srvFadeTimer) {
+        clearTimeout(srvFadeTimer);
+        srvFadeTimer = null;
+      }
 
       // Fade out
       $bgContainer.css("opacity", 0);
@@ -567,11 +680,13 @@
       $thumbContainer.css("opacity", 0);
       $textContainer.css("opacity", 0);
 
-      setTimeout(function () {
+      srvFadeTimer = setTimeout(function () {
+        if (token !== srvToken) return;
+
         // Update values
-        $bgImg.attr("src", data.bg);
-        $mainImg.attr("src", data.main);
-        $thumbImg.attr("src", data.next);
+        $bgImg.attr("src", encodeURI(data.bg));
+        $mainImg.attr("src", encodeURI(data.main));
+        $thumbImg.attr("src", encodeURI(data.next));
         $title.text(data.title);
         $desc.text(data.desc);
 
@@ -589,14 +704,19 @@
         $mainContainer.css("opacity", 1);
         $thumbContainer.css("opacity", 1);
         $textContainer.css("opacity", 1);
-      }, 300);
+      }, 240);
 
       preload((index + 1) % servicesData.length);
+      preload((index - 1 + servicesData.length) % servicesData.length);
     }
 
     function autoSlide() {
-      currentIndex = (currentIndex + 1) % servicesData.length;
-      updateServiceDOM(currentIndex);
+      if (document.hidden || !$section.length) return;
+      var rect = $section[0].getBoundingClientRect();
+      if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+        currentIndex = (currentIndex + 1) % servicesData.length;
+        updateServiceDOM(currentIndex);
+      }
     }
 
     function resetTimer() {
@@ -623,6 +743,42 @@
         updateServiceDOM(currentIndex);
         resetTimer();
       });
+
+    // Touch swipe support on Services card
+    var srvSwipeEl = document.getElementById("dyn-srv-main-container");
+    if (srvSwipeEl && !srvSwipeEl.dataset.swipeBound) {
+      srvSwipeEl.dataset.swipeBound = "1";
+      var srvStartX = 0;
+      var srvStartY = 0;
+      srvSwipeEl.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          srvStartX = e.touches[0].clientX;
+          srvStartY = e.touches[0].clientY;
+        },
+        { passive: true },
+      );
+      srvSwipeEl.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          var dx = e.changedTouches[0].clientX - srvStartX;
+          var dy = e.changedTouches[0].clientY - srvStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) {
+              currentIndex = (currentIndex + 1) % servicesData.length;
+            } else {
+              currentIndex =
+                (currentIndex - 1 + servicesData.length) % servicesData.length;
+            }
+            updateServiceDOM(currentIndex);
+            resetTimer();
+          }
+        },
+        { passive: true },
+      );
+    }
 
     preload(1);
     resetTimer();
@@ -653,24 +809,74 @@
     });
   };
 
-  /* Deferred Video Loading (Fixes Long Initial Load Time)
+  /* Deferred & Viewport-Aware Video Loading (Fixes Initial Load Speed)
     -------------------------------------------------------------------------*/
   var initLazyVideos = function () {
-    // 1. Load Hero Video
-    var heroVid = document.getElementById("hero-video");
-    if (heroVid) {
-      heroVid.innerHTML =
-        '<source src="assets/images/video/corridor.webm" type="video/webm">';
-      heroVid.load();
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (saveData || reducedMotion) return;
+
+    function loadAndPlay(videoEl, src, type) {
+      if (!videoEl || videoEl.dataset.loaded) return;
+      videoEl.dataset.loaded = "1";
+      videoEl.innerHTML = '<source src="' + src + '" type="' + type + '">';
+      videoEl.load();
+      var playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
     }
 
-    // 2. Load About Us Video
+    // 1. Load Hero Video after initial paint/load so it never blocks FCP/LCP
+    var startHeroVideo = function () {
+      var heroVid = document.getElementById("hero-video");
+      loadAndPlay(heroVid, "assets/images/video/corridor.webm", "video/webm");
+    };
+
+    if (document.readyState === "complete") {
+      setTimeout(startHeroVideo, 150);
+    } else {
+      $(window).on("load", function () {
+        setTimeout(startHeroVideo, 150);
+      });
+    }
+
+    // 2. Load About Us Video (12.45 MB) only when scrolled near #aboutScroll
     var aboutVid = document.getElementById("about-video");
     if (aboutVid) {
-      aboutVid.innerHTML =
-        '<source src="assets/images/video/Video.mp4" type="video/mp4">';
-      aboutVid.load();
+      if ("IntersectionObserver" in window) {
+        var aboutObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                loadAndPlay(aboutVid, "assets/images/video/Video.mp4", "video/mp4");
+                aboutObserver.disconnect();
+              }
+            });
+          },
+          { rootMargin: "500px 0px" },
+        );
+        aboutObserver.observe(aboutVid);
+      } else {
+        setTimeout(function () {
+          loadAndPlay(aboutVid, "assets/images/video/Video.mp4", "video/mp4");
+        }, 2000);
+      }
     }
+  };
+
+  /* Prevent decorative "#" links from jumping scroll position on mobile taps
+    -------------------------------------------------------------------------*/
+  var preventDummyLinks = function () {
+    $(document).on(
+      "click",
+      '#dynamic-tags a[href="#"], .infiniteSlide .app_icon[href="#"], .wg-process .title a[href="#"]',
+      function (e) {
+        e.preventDefault();
+      },
+    );
   };
 
   /* Dom Ready
@@ -686,11 +892,7 @@
     selectedWorkSlider();
     lightweightServicesSlider();
     showTeamSection();
-    // DELAY VIDEOS: Wait 2.5 seconds for the preloader to finish, THEN load videos
-    setTimeout(function () {
-      if (typeof initLazyVideos === "function") {
-        initLazyVideos();
-      }
-    }, 500);
+    preventDummyLinks();
+    initLazyVideos();
   });
 })(jQuery);

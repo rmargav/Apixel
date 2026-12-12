@@ -1763,11 +1763,12 @@ header.header-sticky {
 
 .offcanvas-menu {
   height: 100vh !important;
+  height: 100dvh !important;
   backdrop-filter: blur(4px);
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.5607843137);
-  z-index: 3000;
+  z-index: 10000;
 }
 .offcanvas-menu .offcanvas-content {
   padding-top: 36px;
@@ -1879,13 +1880,13 @@ header.header-sticky {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition-delay: 0.5s;
+  transition-delay: 0.1s;
 }
 .offcanvas-menu.show .canvas_foot {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition-delay: 0.6s;
+  transition-delay: 0.2s;
 }
 .offcanvas-menu.show .nav-ul-mb li .item {
   transform: translateY(0px);
@@ -1893,19 +1894,19 @@ header.header-sticky {
   visibility: visible;
 }
 .offcanvas-menu.show .nav-ul-mb li:nth-child(1) .item {
-  transition-delay: 0.5s;
+  transition-delay: 0.12s;
 }
 .offcanvas-menu.show .nav-ul-mb li:nth-child(2) .item {
-  transition-delay: 0.6s;
+  transition-delay: 0.18s;
 }
 .offcanvas-menu.show .nav-ul-mb li:nth-child(3) .item {
-  transition-delay: 0.7s;
+  transition-delay: 0.24s;
 }
 .offcanvas-menu.show .nav-ul-mb li:nth-child(4) .item {
-  transition-delay: 0.8s;
+  transition-delay: 0.3s;
 }
 .offcanvas-menu.show .nav-ul-mb li:nth-child(5) .item {
-  transition-delay: 1s;
+  transition-delay: 0.36s;
 }
 
 /*-- Landing --*/
@@ -7931,4 +7932,83 @@ button.animate-btn::after,
   display: inline-flex !important;
   visibility: visible !important;
   opacity: 1 !important;
+}
+
+/* =========================================
+   MOBILE UX & RESPONSIVE REFINEMENTS
+   ========================================= */
+
+.section-selected-work .work-title-wrap {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.section-selected-work .col-right .image {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#dynamic-image {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+#contactScroll .logo-custom .logo-img {
+  width: 150px !important;
+  height: 170px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .section-selected-work .work-title-wrap {
+    min-height: 68px;
+  }
+
+  .section-selected-work .content-wrap-1 .col-left,
+  .section-selected-work .content-wrap-1 .col-right {
+    margin-bottom: 20px;
+  }
+
+  .section-selected-work .work-tag {
+    min-height: auto;
+    margin-bottom: 16px;
+  }
+
+  .section-selected-work .btn-nav-swiper {
+    padding: 8px 4px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .section-service-2 .srv-mob-nav {
+    padding-top: 4px !important;
+    padding-left: 0 !important;
+  }
+
+  #contactScroll .s-header .row {
+    align-items: center;
+  }
+
+  #contactScroll .logo-custom {
+    padding: 12px;
+  }
+
+  #contactScroll .logo-custom .logo-img {
+    width: 72px !important;
+    height: auto !important;
+    max-height: 84px;
+  }
+
+  #contactScroll .s-header h2 {
+    font-size: clamp(26px, 7.2vw, 36px);
+    line-height: 1.18;
+  }
+
+  .tf-header .logo-img {
+    width: 68px;
+    transform: translateY(-18px);
+  }
 }
